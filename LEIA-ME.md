@@ -1,4 +1,4 @@
-# Mad Max – Thunderdome (v0.9.1-beta2)
+# Mad Max – Thunderdome (v0.9.2-beta3)
 
 O Mad Max foi lançado com uma arena de luta que o jogador nunca consegue
 alcançar: um domo com jaula na beira do The Big Nothing, com arquibancadas,
@@ -8,9 +8,22 @@ completa.
 
 **Esta é uma versão beta.** Faça backup dos seus saves antes de testar.
 
-**Download:** o pacote pronto para instalar (plugin + arquivos de dados) está
-na página de [Releases](https://github.com/PabloCGSilva/MadMax-Thunderdome/releases).
+**Download:** os pacotes prontos para instalar (plugin + arquivos de dados)
+estão na página de [Releases](https://github.com/PabloCGSilva/MadMax-Thunderdome/releases):
+um para a **GOG** e um para a **Steam**. Pegue o da sua cópia do jogo.
 Este repositório tem o código-fonte do plugin.
+
+## Novidades da 0.9.2-beta3
+
+* **Funciona na Steam, testado na Steam.** O plugin acha todas as funções do
+  jogo de que precisa na versão da Steam (`MadMax.exe`), e o pacote da Steam
+  traz os arquivos da arena feitos com os dados da própria versão da Steam.
+* **Os snipers voltaram.** Desde que o acampamento entrou, o jogo cancelava
+  os snipers no começo das ondas 3 e 5 para abrir vaga para os inimigos da
+  onda. Agora eles aparecem de novo na plataforma de entrada.
+* **A onda não espera mais pelo sniper.** A arena contava um sniper ainda na
+  plataforma como inimigo da onda, e a próxima onda nunca vinha. Os snipers
+  não contam mais.
 
 ## O que tem
 
@@ -34,8 +47,9 @@ Este repositório tem o código-fonte do plugin.
 
 ## Instalação
 
-1. Copie tudo deste pacote para a pasta do Mad Max (a que tem o
-   `AVAMain.exe`), juntando as pastas `scripts` e `dropzone`.
+1. Copie tudo do pacote da sua loja para a pasta do Mad Max (a que tem o
+   `AVAMain.exe` na GOG, ou o `MadMax.exe` na Steam), juntando as pastas
+   `scripts` e `dropzone`. Ao atualizar, substitua os arquivos antigos.
 2. O `dinput8.dll` é o Ultimate ASI Loader. Se você já tem de outro mod,
    fique com o seu.
 3. Abra o jogo. O `scripts\Thunderdome.log` mostra o que o plugin encontrou.
@@ -66,10 +80,13 @@ dados não conseguem:
 
 ## Requisitos e compatibilidade
 
-* Feito e testado na versão da **GOG**. Na Steam não foi testado: o plugin
-  acha as funções do jogo por padrão de bytes e espera o DRM da Steam como os
-  outros mods do autor. Se não achar, ele avisa; a arena carrega mesmo assim,
-  mas a luta pode parar na onda 2.
+* Testado na **GOG** e na **Steam**. Cada loja tem o seu pacote: os
+  arquivos da arena são diferentes nas duas versões do jogo, e os da GOG
+  substituiriam efeitos e animações que a versão da Steam já está usando.
+  Não misture os dois.
+* Na Steam o plugin espera o DRM do jogo terminar antes de procurar as funções
+  do jogo (alguns segundos depois de abrir). Se não achar, ele avisa no log; a
+  arena carrega mesmo assim, mas a luta pode parar na onda 2.
 * Ele substitui, pelo dropzone: `locations/world.bin` (duas entradas da
   arena ligadas), os arquivos da arena em
   `locations/a01/activities/thunderdome/`, `global/global.blo`,
@@ -112,10 +129,13 @@ MSBuild Thunderdome.vcxproj /p:Configuration=Release /p:Platform=x64
 
 O resultado é o `bin\Thunderdome.asi`. O `tools/gen_sigs.py` gera de novo as
 assinaturas a partir de um `AVAMain.exe` da GOG (precisa de `pefile` e
-`capstone`).
+`capstone`). A forma da Steam de cada assinatura está em `g_steamPatterns`, no
+`thunderdome.cpp`.
 
 ## Agradecimentos
 
+* **liber88**, que deu ao autor uma cópia do jogo na Steam, para a versão da
+  Steam poder ser testada diretamente.
 * **Rick Gibbed** pelas ferramentas Gibbed do Mad Max, e **gigaHours** pelo
   fork com que elas foram feitas.
 * **Tsuda Kageyu** pelo MinHook, **ThirteenAG** pelo Ultimate ASI Loader.

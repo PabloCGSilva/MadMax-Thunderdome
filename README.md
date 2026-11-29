@@ -1,4 +1,4 @@
-# Mad Max – Thunderdome (v0.9.1-beta2)
+# Mad Max – Thunderdome (v0.9.2-beta3)
 
 Mad Max shipped with a fighting arena that the player can never reach: a
 caged dome on the edge of The Big Nothing, with stands, a gate, a host
@@ -7,9 +7,22 @@ switches it back on and turns it into a full pit fight.
 
 **This is a beta.** Back up your saves before trying it.
 
-**Download:** the ready-to-install package (plugin + data files) is on the
-[Releases](https://github.com/PabloCGSilva/MadMax-Thunderdome/releases) page.
+**Download:** the ready-to-install packages (plugin + data files) are on the
+[Releases](https://github.com/PabloCGSilva/MadMax-Thunderdome/releases) page:
+one for **GOG** and one for **Steam**. Take the one for your copy of the game.
 This repository holds the plugin's source.
+
+## What's new in 0.9.2-beta3
+
+* **Steam support, tested on Steam.** The plugin finds every game function it
+  needs in the Steam version (`MadMax.exe`), and the Steam package carries
+  the arena's files built from the Steam version's own data.
+* **The snipers are back.** Since the camp was added, the game cancelled them
+  at the start of waves 3 and 5 to make room for the wave's enemies. They now
+  appear on the entry platform again.
+* **A wave no longer waits for a sniper.** The arena counted a sniper still up
+  on the platform as one of the wave's enemies, so the next wave never came.
+  The snipers are no longer counted.
 
 ## What you get
 
@@ -31,8 +44,9 @@ This repository holds the plugin's source.
 
 ## Installation
 
-1. Copy everything in this package into your Mad Max folder (the one with
-   `AVAMain.exe`), merging the `scripts` and `dropzone` folders.
+1. Copy everything in the package for your store into your Mad Max folder
+   (the one with `AVAMain.exe` on GOG, or `MadMax.exe` on Steam), merging the
+   `scripts` and `dropzone` folders. When updating, replace the old files.
 2. `dinput8.dll` is the Ultimate ASI Loader. If you already have it from
    another mod, keep yours.
 3. Start the game. `scripts\Thunderdome.log` shows what the plugin found.
@@ -60,10 +74,14 @@ data can't:
 
 ## Requirements and compatibility
 
-* Made and tested on the **GOG** version. Steam is untested: the plugin
-  finds the game functions by pattern and waits for Steam's DRM like the
-  author's other mods. If it can't find them it says so and the arena still
-  loads, but the fight may stop at wave 2.
+* Tested on **GOG** and on **Steam**. Each store has its own package: the
+  arena's files differ between the two versions of the game, and the GOG ones
+  would replace effects and animations the Steam version is already using.
+  Don't mix them.
+* On Steam the plugin waits for the game's DRM to finish before it looks for
+  the game functions (a few seconds after start). If it can't find them it
+  says so in the log and the arena still loads, but the fight may stop at
+  wave 2.
 * It replaces, through the dropzone: `locations/world.bin` (two arena entries
   switched on), the arena files under `locations/a01/activities/thunderdome/`,
   `global/global.blo`, `global/mapicons.mapiconsc`,
@@ -103,10 +121,13 @@ MSBuild Thunderdome.vcxproj /p:Configuration=Release /p:Platform=x64
 ```
 
 The output is `bin\Thunderdome.asi`. `tools/gen_sigs.py` regenerates the
-byte signatures from a GOG `AVAMain.exe` (needs `pefile` and `capstone`).
+byte signatures from a GOG `AVAMain.exe` (needs `pefile` and `capstone`). The
+Steam form of each signature is in `g_steamPatterns` in `thunderdome.cpp`.
 
 ## Shout outs
 
+* **liber88**, who gifted the author a Steam copy of the game, so the Steam
+  version could be tested directly.
 * **Rick Gibbed** for the Gibbed Mad Max tools, and **gigaHours** for the
   fork they were built with.
 * **Tsuda Kageyu** for MinHook, **ThirteenAG** for the Ultimate ASI Loader.
